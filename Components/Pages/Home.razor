@@ -1,0 +1,71 @@
+﻿<!-- Pages/Home.razor -->
+@page "/"
+
+<main class="home-page">
+    <!-- Welcome Section -->
+    <section class="welcome">
+        <h1>Welcome to My Portfolio</h1>
+        <p>This portfolio showcases projects and experience in web and mobile development.</p>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects-teaser">
+        <h2>Projects</h2>
+        <ul>
+            <li>Simple Calculator App – Console & Blazor version</li>
+            <li>IoT Security Camera Simulation</li>
+            <li>Portfolio Website using Blazor Hybrid</li>
+        </ul>
+        <a href="/projects" class="btn-primary">View All Projects</a>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-cta">
+        <h2>Contact Me</h2>
+        <p>If you have questions or want to collaborate, feel free to send a message.</p>
+
+        <!-- Contact Form -->
+        <EditForm Model="@contactForm" OnValidSubmit="HandleSubmit">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <InputText id="name" class="form-control" @bind-Value="contactForm.Name" />
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <InputText id="email" type="email" class="form-control" @bind-Value="contactForm.Email" />
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message</label>
+                <InputTextArea id="message" class="form-control" @bind-Value="contactForm.Message" />
+            </div>
+
+            <button type="submit" class="btn-primary">Send Message</button>
+        </EditForm>
+
+        @if (isSubmitted)
+        {
+            <p class="success-message">Thank you! Your message has been sent.</p>
+        }
+    </section>
+</main>
+
+@code {
+    private ContactForm contactForm = new();
+    private bool isSubmitted = false;
+
+    private void HandleSubmit()
+    {
+        // Here you can add logic to save the message or send it via email
+        isSubmitted = true;
+        contactForm = new ContactForm(); // reset form
+    }
+
+    public class ContactForm
+    {
+        public string Name { get; set; } = "";
+        public string Email { get; set; } = "";
+        public string Message { get; set; } = "";
+    }
+}
